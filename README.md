@@ -77,6 +77,13 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
+1. In BambangShop, i think a single Model struct is already enough and we do not need a trait. This is because there is only one type of Subscriber and all of them behave the same way, which is just receiving a notification via their url. A trait would only be necessary if we had multiple different subscriber types that each handle notifications differently, which is not the case here.
+
+
+2. Using a Vec is not sufficient because since url in Subscriber is intended to be unique, we need a data structure that enforces that and allows direct lookups without looping through the entire list. DashMap is more appropriate because it uses the unique identifier as the key, so operations like finding and deleting a specific subscriber are done directly and efficiently.
+
+
+3. Even though a Singleton pattern ensures there is only one instance of SUBSCRIBERS, it does not solve the thread-safety problem on its own because in Rust, multiple threads reading and writing at the same time still causes data races. DashMap is still necessary because it provides thread-safe concurrent access internally, which a Singleton alone cannot guarantee without adding something like a Mutex or RwLock inside it anyway.
 
 #### Reflection Publisher-2
 
