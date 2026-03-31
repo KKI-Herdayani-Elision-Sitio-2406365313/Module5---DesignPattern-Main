@@ -77,7 +77,28 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
+1. In BambangShop, i think a single Model struct is already enough and we do not need a trait. This is because there is only one type of Subscriber and all of them behave the same way, which is just receiving a notification via their url. A trait would only be necessary if we had multiple different subscriber types that each handle notifications differently, which is not the case here.
+
+
+2. Using a Vec is not sufficient because since url in Subscriber is intended to be unique, we need a data structure that enforces that and allows direct lookups without looping through the entire list. DashMap is more appropriate because it uses the unique identifier as the key, so operations like finding and deleting a specific subscriber are done directly and efficiently.
+
+
+3. Even though a Singleton pattern ensures there is only one instance of SUBSCRIBERS, it does not solve the thread-safety problem on its own because in Rust, multiple threads reading and writing at the same time still causes data races. DashMap is still necessary because it provides thread-safe concurrent access internally, which a Singleton alone cannot guarantee without adding something like a Mutex or RwLock inside it anyway.
 
 #### Reflection Publisher-2
+1. Separating Service and Repository from the Model follows the Single Responsibility Principle, where each class should only have one job. The Model should only represent the data structure, the Repository handles all data storage and retrieval logic, and the Service handles the business logic. This way, if we want to change how data is stored or modify a business rule, we only need to touch one specific layer without risking breaking the others.
 
+
+2. If we only use the Model, each model like Program, Subscriber, and Notification would have to handle their own data storage and business logic all at once, making each model very large and messy. On top of that, since these models interact with each other, for example a Notification needs to know about Subscribers and Programs, the dependencies between models would become very tangled and hard to manage. A small change in one model could easily break something in another, which makes the code much harder to maintain and debug.
+
+
+3. Postman helps me in testing my current work because i can send HTTP requests like POST, GET, and DELETE directly to my endpoints without needing a frontend interface first. One feature i find really useful is the ability to save requests into Collections, so i do not have to retype the same request every time i want to test something. I think this will also be very helpful for the Group Project since we can share the collection with teammates so everyone is testing the APIs in a consistent way.
 #### Reflection Publisher-3
+
+1. In this tutorial case, we use the Push model, where the publisher directly sends the notification data to all the subscribers whenever there is an update.
+
+
+2. If we used the Pull model instead, one advantage is that subscribers have more control over what data they want to fetch so they are not forced to receive unnecessary data. However the disadvantage is that it adds more complexity on the subscriber side since each subscriber now needs to actively call the publisher to check for updates, which for this tutorial case feels unnecessary since the notifications are already straightforward.
+
+
+3. If we do not use multi-threading, every notification would be sent one by one sequentially so the program has to wait for each subscriber to finish before moving on to the next one. This becomes a big problem if there are many subscribers or if one subscriber's connection is slow, because the entire main program would be blocked and unresponsive during that time.
