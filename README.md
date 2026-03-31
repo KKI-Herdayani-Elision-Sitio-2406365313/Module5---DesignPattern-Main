@@ -94,3 +94,11 @@ This is the place for you to write reflections:
 
 3. Postman helps me in testing my current work because i can send HTTP requests like POST, GET, and DELETE directly to my endpoints without needing a frontend interface first. One feature i find really useful is the ability to save requests into Collections, so i do not have to retype the same request every time i want to test something. I think this will also be very helpful for the Group Project since we can share the collection with teammates so everyone is testing the APIs in a consistent way.
 #### Reflection Publisher-3
+
+1. In this tutorial case, we use the Push model, where the publisher directly sends the notification data to all the subscribers whenever there is an update.
+
+
+2. If we used the Pull model instead, one advantage is that subscribers have more control over what data they want to fetch so they are not forced to receive unnecessary data. However the disadvantage is that it adds more complexity on the subscriber side since each subscriber now needs to actively call the publisher to check for updates, which for this tutorial case feels unnecessary since the notifications are already straightforward.
+
+
+3. If we do not use multi-threading, every notification would be sent one by one sequentially so the program has to wait for each subscriber to finish before moving on to the next one. This becomes a big problem if there are many subscribers or if one subscriber's connection is slow, because the entire main program would be blocked and unresponsive during that time.
