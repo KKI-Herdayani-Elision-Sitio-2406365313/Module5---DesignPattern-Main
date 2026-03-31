@@ -86,5 +86,11 @@ This is the place for you to write reflections:
 3. Even though a Singleton pattern ensures there is only one instance of SUBSCRIBERS, it does not solve the thread-safety problem on its own because in Rust, multiple threads reading and writing at the same time still causes data races. DashMap is still necessary because it provides thread-safe concurrent access internally, which a Singleton alone cannot guarantee without adding something like a Mutex or RwLock inside it anyway.
 
 #### Reflection Publisher-2
+1. Separating Service and Repository from the Model follows the Single Responsibility Principle, where each class should only have one job. The Model should only represent the data structure, the Repository handles all data storage and retrieval logic, and the Service handles the business logic. This way, if we want to change how data is stored or modify a business rule, we only need to touch one specific layer without risking breaking the others.
 
+
+2. If we only use the Model, each model like Program, Subscriber, and Notification would have to handle their own data storage and business logic all at once, making each model very large and messy. On top of that, since these models interact with each other, for example a Notification needs to know about Subscribers and Programs, the dependencies between models would become very tangled and hard to manage. A small change in one model could easily break something in another, which makes the code much harder to maintain and debug.
+
+
+3. Postman helps me in testing my current work because i can send HTTP requests like POST, GET, and DELETE directly to my endpoints without needing a frontend interface first. One feature i find really useful is the ability to save requests into Collections, so i do not have to retype the same request every time i want to test something. I think this will also be very helpful for the Group Project since we can share the collection with teammates so everyone is testing the APIs in a consistent way.
 #### Reflection Publisher-3
